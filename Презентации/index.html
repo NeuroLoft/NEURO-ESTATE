@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Родовое Поместье 3.0 — презентации редакции 7.12</title>
+<style>
+  :root { --forest:#1C3A2E; --cream:#F7F3EB; --gold:#C6A15B; --ink:#1A1A1A; --muted:#5E5850; --fact:#2F6B4F; --scene:#8A6232; --hypo:#5C6B73; --plan:#3D5A80; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#111; color:var(--ink); font-family:Calibri, "Segoe UI", sans-serif; }
+  header { display:flex; gap:12px; align-items:center; padding:12px 20px; background:var(--forest); color:#fff; position:sticky; top:0; z-index:2; }
+  header strong { font-family:Georgia, serif; font-weight:normal; font-size:18px; }
+  button { background:transparent; color:#fff; border:1px solid var(--gold); border-radius:999px; padding:6px 14px; cursor:pointer; font:inherit; }
+  button.on { background:var(--gold); color:var(--forest); }
+  main { height:calc(100vh - 58px); display:flex; align-items:center; justify-content:center; }
+  .slide { width:min(1100px, 94vw); aspect-ratio:16/9; background:var(--cream); border-left:10px solid var(--forest); padding:36px 42px 28px; display:none; flex-direction:column; position:relative; }
+  .slide.on { display:flex; }
+  .kicker { color:var(--gold); letter-spacing:.12em; font-size:13px; font-weight:700; }
+  h1 { font-family:Georgia, serif; color:var(--forest); font-weight:normal; font-size:40px; margin:8px 0 12px; line-height:1.15; }
+  h2 { font-family:Georgia, serif; font-weight:normal; font-size:22px; margin:0 0 8px; color:var(--forest); }
+  p { margin:0 0 8px; font-size:18px; line-height:1.35; }
+  .grid { display:grid; gap:14px; flex:1; }
+  .g3 { grid-template-columns:repeat(3,1fr); }
+  .g2 { grid-template-columns:1fr 1fr; }
+  .card { background:#fff; border-radius:12px; padding:16px 16px 16px 18px; border-left:6px solid var(--fact); }
+  .card.scene { border-color:var(--scene); }
+  .card.hypo { border-color:var(--hypo); }
+  .card.plan { border-color:var(--plan); }
+  .card p { font-size:16px; }
+  .foot { position:absolute; left:42px; right:42px; bottom:14px; color:var(--muted); font-size:12px; display:flex; justify-content:space-between; }
+  .hero h1 { font-size:54px; }
+  ul { margin:8px 0; padding-left:18px; }
+  li { margin:6px 0; font-size:18px; }
+  .bars { display:flex; gap:28px; align-items:flex-end; height:220px; }
+  .bar { width:70px; background:var(--forest); border-radius:6px 6px 0 0; position:relative; }
+  .bar span { position:absolute; top:-22px; left:50%; transform:translateX(-50%); font-size:13px; white-space:nowrap; }
+  .bar em { position:absolute; bottom:-28px; left:50%; transform:translateX(-50%); font-style:normal; font-size:13px; color:var(--muted); }
+  .opex { position:absolute; left:0; right:0; border-top:2px dashed var(--scene); }
+  @media (max-width:800px) { .g3,.g2 { grid-template-columns:1fr; } .slide { aspect-ratio:auto; min-height:100%; overflow:auto; } h1 { font-size:30px; } }
+</style>
+</head>
+<body>
+<header>
+  <strong>Родовое Поместье 3.0</strong>
+  <button class="on" data-deck="pitch">Питч</button>
+  <button data-deck="inv">Инвесторам</button>
+  <button data-deck="res">Резидентам</button>
+  <span id="pos" style="margin-left:auto;color:#C6A15B"></span>
+</header>
+<main id="stage"></main>
+<script>
+const decks = {
+pitch: [
+["hero","Питч","Родовое Поместье 3.0","Свой дом и своё дело. Загородную жизнь можно сначала попробовать.","Знакомство — визит в общий дом, не покупка гектара.","Манифест. Это не обещание, что жизнь лучше городской."],
+["cards","Что это","Сеть поселений, не один романтический посёлок",[
+["Семья","fact","Свой участок и дом. Профессия любая. Удалённая работа желательна и билетом не служит."],
+["Ядро","hypo","Связь, цех, общий дом. Узел вычислений — предложение, его подтверждает практика."],
+["Сеть","scene","50–200 семей. 500+ узлов — архив, не план."]
+],"Манифест."],
+["cards","Право","Три сосуда не смешиваются",[
+["Земля семьи","fact","Не обеспечивает чужой долг."],
+["Ядро","scene","ЗПИФ — схема, не уже созданный фонд."],
+["Дела жителей","fact","Своя выручка. Инфраструктура её не забирает."]
+],"Манифест и раздел 8."],
+["cards","Пилот","Что уже есть и чего нет",[
+["Факт быта","fact","88 участков, около 40 активных. Дом-клуб 60–70 м². Интернет 19.08.2026. Коворкинг 01.09.2026. Огнетушитель есть."],
+["Ещё нет","plan","Шкафа вычислений нет. Школы и медицины на площадке нет. Пожарный проект не сдан. Выписок нет."]
+],"Приложение 1."],
+["bars","Деньги","Сбор не возвращает капитал","Раздел 5.0. Не прогноз доходности."],
+["text","Дальше","Читать корпус, не верить слайду","Полный текст — папка ТЭО. Один файл для своего аудита — мастер в папке «Аудиты». Финансовые коридоры — модельный расчёт. Практика — критерий истины.","README, редакция 7.12."]
+],
+inv: [
+["hero","Инвесторам","Родовое Поместье 3.0","Сценарии капитала отдельно от факта полигона.","Доходность этим комплектом не обещается.","README и раздел 5.0."],
+["cards","Задача","Жить на своей земле и держать профессию",[
+["Что закрывает проект","fact","Без связи, дохода и права семьи возвращались в город."],
+["Чего нет в обещании","plan","Нет сравнения «лучше города» и нет демографического эффекта."]
+],"Раздел 2 и манифест."],
+["text","Факт","Полигон уже живёт бытом","88 участков, около 40 активных. Дом-клуб, пруд и общие 4,5 + 1,5 га — собственность СНТ, со слов автора, выписки нет. Цех и 8 га под ним — физическое лицо. Это не размер узла вычислений.","Приложение 1."],
+["cards","Гипотеза","Вычислительный контур не работает",[
+["Очередь 0","hypo","Шкаф 3–5 кВт. Смета 1,2–1,8 млн внутри пилотного бюджета, не сверху 148,4 млн."],
+["Очередь 1","plan","Контейнер 15–20 кВт только после технических условий и заказа. В CAPEX А и Б не входит."],
+["Готовность","hypo","Ориентир TRL 3–4. Микрогрид и агророботы — та же ранняя стадия."]
+],"Приложение 1."],
+["text","Право","Роли не сливаются","Управляющая компания фонда и оператор поселения — разные роли. Продажа энергии, воды и связи требует статусов. Это сверка юриста, не полученная лицензия. 88 частных участков проекту не принадлежат.","Раздел 8 и приложение 1."],
+["cards","Сценарий","Две модели. Это не касса",[
+["Модель А","scene","CAPEX 148,4 млн. IRR в записи 24,5–32%. Поток этой доходности не показан."],
+["Модель Б","scene","CAPEX 520 млн, 50 домов. IRR в записи 14–16% / 35% / 52%. Набросок 15–20 га с оферты снят."]
+],"Раздел 5."],
+["bars","Арифметика","Сбор против расходов первого года","25 000 руб./мес. На 50 семьях сбор равен OPEX 15 млн и не возвращает капитал.","Раздел 5.0."],
+["cards","Запрос","Суммы раунда — заявка, не оценка",[
+["Pre-Seed","scene","15–20 млн. Упаковка и меморандум. Не обещание IRR."],
+["Seed","scene","50 млн за 10%. 500 млн — арифметика заявки, не оценка."],
+["Не выбрано","plan","Куда идут деньги: сервисы ONN, новая площадка или платформа учёта."]
+],"Раздел 5 и README."],
+["text","Иллюстрация 2045","Не деньги на счёте","Город 51,79 млн руб., поместье 52,84 млн руб. Разница около 2%. Имена преподавателей не привязаны. Черновики 2018 года — не действующая модель.","Раздел 5.11."],
+["text","Трекшн","Названные числа не равны проверке","340 лидов, 150+ заявок, 40+ интервью, 15 писем, 5 депозитов — статус «сообщено». Кто принял деньги и под какой объект — пробел.","Разделы 7, 13, 14."],
+["text","Следующий шаг","Три документа, не новый процент","Выписки ЕГРН. Пожарный проект общего дома. Выбор объекта раунда. Инвестиционная готовность редакцией 7.12 не подтверждена.","Разделы 5, 8 и приложение 1."]
+],
+res: [
+["hero","Резидентам","Свой дом и своё дело","Загородную жизнь можно сначала попробовать.","Начинают с общего дома.","Манифест."],
+["text","Обещание","Короткое и проверяемое","Семья держит дом, профессию и решение о своей жизни. Поселение добавляет инфраструктуру и соседство. Число детей не назначается. Доход выше городского не обещается.","README и раздел 11."],
+["cards","Граница","Ваше и общее",[
+["Ваше","fact","Дом и участок, когда право оформлено. Земля семьи не обеспечивает чужой долг."],
+["Общее","fact","Дом-клуб, пруд и общие земли СНТ. Цех — на земле физического лица."]
+],"Приложение 1. Площадь участков пилота — пробел."],
+["text","Общий дом","Уже открыт. Это не кампус","60–70 м². Интернет с 19.08.2026. Коворкинг с 01.09.2026. Экран, проектор, колонки. Огнетушитель есть. Пожарный проект не сдан.","Приложения 1 и 5."],
+["cards","Время дома","Сначала работа и учёба",[
+["1. Заработок","fact","Своя профессия и удалёнка."],
+["2–3. Дети и кружки","fact","Школа, затем музыка, спорт, кухня."],
+["4. Досуг","fact","Кино на выбор. Рабочая зона не уступает место кино."]
+],"Приложение 5."],
+["cards","Деньги семьи","Ни один источник не гарантирован",[
+["Вне поселения","fact","Работа в городе или удалённо. Вход ею не ограничен."],
+["Рядом","hypo","Цех и своё дело, если появится спрос."],
+["Сервис","fact","Доставка — комфорт, не профессия посёлка."]
+],"README и раздел 16."],
+["text","Свобода","Что нельзя сделать обязательным","Духовная практика не обязательна. Оценки жителя нет. Отказ от кружка не снимает базовый доступ. Помощь старших добровольна и не заменяет школу, врача и опеку.","Кодекс в составе ТЭО и раздел 9."],
+["text","Чего нет","Чтобы не ждать лишнего","Школы и медицины на площадке нет. Узел вычислений не эксплуатируется. Готового гектара «под ключ» в реестре нет. Гарантии дохода нет.","Манифест и приложение 1."],
+["text","Как попробовать","Один визит, не контракт","Приехать в общий дом. Посмотреть связь, зал и расписание. Решить, нужно ли говорить дальше. Особые условия первых семей в этом комплекте не расписаны: готового договора нет.","Манифест и README."],
+["text","Если останется вопрос","Ответ в тексте","Образ жизни — раздел 17. Доходы — раздел 16. Расписание — приложение 5. Практика — критерий истины.","Редакция 7.12 · 2 декабря 2026."]
+]
+};
+let deck="pitch", i=0;
+const stage=document.getElementById("stage");
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+function render(){
+  const slides=decks[deck];
+  const sl=slides[i];
+  const kind=sl[0];
+  let inner="";
+  if(kind==="hero"){
+    inner=`<div class="kicker">${esc(sl[1])}</div><h1>${esc(sl[2])}</h1><p>${esc(sl[3])}</p><p>${esc(sl[4])}</p>`;
+  } else if(kind==="cards"){
+    const cols=sl[3].length===2?"g2":"g3";
+    inner=`<div class="kicker">${esc(sl[1])}</div><h1 style="font-size:32px">${esc(sl[2])}</h1><div class="grid ${cols}">`+
+      sl[3].map(c=>`<div class="card ${c[1]}"><h2>${esc(c[0])}</h2><p>${esc(c[2])}</p></div>`).join("")+"</div>";
+  } else if(kind==="bars"){
+    const vals=[[11.4,"38"],[13.2,"44"],[15,"50"]];
+    inner=`<div class="kicker">${esc(sl[1])}</div><h1 style="font-size:32px">${esc(sl[2])}</h1><div class="bars" style="position:relative;margin-top:36px">`+
+      `<div class="opex" style="bottom:${15/16*180}px"></div>`+
+      vals.map(v=>`<div class="bar" style="height:${v[0]/16*180}px"><span>${v[0]}</span><em>${v[1]}</em></div>`).join("")+
+      `</div><p style="margin-top:42px">Зелёные столбцы — сбор, млн руб./год. Пунктир — OPEX первого года, 15 млн.</p>`;
+  } else {
+    inner=`<div class="kicker">${esc(sl[1])}</div><h1 style="font-size:32px">${esc(sl[2])}</h1><p>${esc(sl[3])}</p>`;
+  }
+  const src=sl[sl.length-1];
+  stage.innerHTML=`<section class="slide on ${kind==="hero"?"hero":""}">${inner}<div class="foot"><span>${esc(src)}</span><span>${i+1} / ${slides.length}</span></div></section>`;
+  document.getElementById("pos").textContent=`${i+1} / ${slides.length}`;
+}
+document.querySelectorAll("header button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("header button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); deck=b.dataset.deck; i=0; render();
+});
+document.addEventListener("keydown",e=>{
+  const n=decks[deck].length;
+  if(e.key==="ArrowRight"){i=Math.min(n-1,i+1);render();}
+  if(e.key==="ArrowLeft"){i=Math.max(0,i-1);render();}
+});
+render();
+</script>
+</body>
+</html>
